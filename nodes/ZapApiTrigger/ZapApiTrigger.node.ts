@@ -161,8 +161,8 @@ export class ZapApiTrigger implements INodeType {
             json: true,
           });
         } catch (error) {
-          // Best-effort: a instância pode já não existir. Registra e segue —
-          // desativar o workflow não pode falhar por causa disso.
+          // Best-effort: the instance may no longer exist. Log and move on;
+          // deactivating the workflow must not fail because of this.
           this.logger.warn(
             `ZAP-API: could not clear the webhook of instance ${instanceId}: ${(error as Error).message}`,
           );
@@ -182,7 +182,7 @@ export class ZapApiTrigger implements INodeType {
       const staticData = this.getWorkflowStaticData("node");
       const secret = staticData.secret as string | undefined;
       const headers = this.getHeaderData();
-      // headers são lowercased pelo Node.js; "X-ZapAPI-Signature-256" chega assim:
+      // Node.js lowercases headers; "X-ZapAPI-Signature-256" arrives like this:
       const sig = headers["x-zapapi-signature-256"] as string | undefined;
 
       // Prefer raw body (n8n populates req.rawBody); fallback to deterministic
@@ -197,8 +197,8 @@ export class ZapApiTrigger implements INodeType {
       }
     }
 
-    // Teste da ZAP-API (sonda automática ou "Testar webhook"): responde 200 e não
-    // roda o fluxo, salvo se o cliente escolheu instance.test em Events.
+    // ZAP-API test (automatic probe or "Testar webhook"): reply 200 without running
+    // the workflow, unless instance.test is selected in Events.
     const events = this.getNodeParameter("events") as string[];
     if (ignorarEventoDeTeste(body, this.getHeaderData() as Record<string, unknown>, events)) {
       return { webhookResponse: "ok" };

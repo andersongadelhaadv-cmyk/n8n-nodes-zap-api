@@ -30,6 +30,35 @@ The credential is checked on save with `GET /instances`.
 - The n8n instance needs a **public HTTPS URL** (n8n Cloud, or self-hosted with public ingress). Webhooks are not delivered to private IPs or localhost (SSRF protection).
 - Activating the trigger **overwrites** any webhook already set on the instance (one URL per instance).
 
+## Usage examples
+
+### Send a text message
+
+Add the **ZAP-API** node and set:
+
+- **Operation**: Send
+- **Instance Name or ID**: pick your instance from the list
+- **Phone**: `5511999999999` (country code + area code + number, digits only; for a group, use its ID ending in `@g.us`)
+- **Type**: Text
+- **Text**: `Hello! Your order has shipped.`
+
+Run the node. The output is the API response for the queued message.
+
+### Reply automatically to incoming messages
+
+1. Add a **ZAP-API Trigger** node, pick the instance and keep the event `message.received`.
+2. Add a **Code** node that keeps only text messages from contacts (not your own messages, not groups):
+
+   ```js
+   return $input.all()
+     .map((item) => item.json.data || {})
+     .filter((d) => !d.fromMe && !d.isGroup && d.type === "text")
+     .map((d) => ({ json: { phone: d.lid || d.phone, text: d.body } }));
+   ```
+
+3. Add a **ZAP-API** node with **Operation** Send, **Type** Text, **Phone** `{{ $json.phone }}` and **Text** `Thanks for your message! We will reply shortly.`
+4. Activate the workflow and send a message to the instance's number from another phone.
+
 ## Acceptable use
 
 Send messages only to people who agreed to receive them (opt-in), and honour opt-out requests. Spam, bulk unsolicited messaging and any use that breaks WhatsApp's terms are not allowed. When your workflow handles personal data, you are the controller under the applicable data protection law (for example, Brazil's LGPD or the EU's GDPR).
@@ -37,10 +66,6 @@ Send messages only to people who agreed to receive them (opt-in), and honour opt
 ## Documentation (Portuguese)
 
 Integration guide in Portuguese: <https://zap-api.tech/integracoes/n8n?utm_source=n8n&utm_medium=readme>.
-
-## Publishing (maintainers)
-
-Publishing happens only through this repository's CI (GitHub Actions, Trusted Publishing with provenance, required for n8n verification). Bump `version` in `package.json` in a PR and merge it into `main`; the CI publishes when the version is new. **Do not run `npm publish` by hand**: the package would ship without provenance and n8n verification would fail.
 
 ## License
 
