@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-zap-api",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "n8n community node for ZAP-API (WhatsApp): send messages and react to events.",
   "keywords": [
     "n8n-community-node-package",
@@ -11,10 +11,10 @@
   "homepage": "https://zap-api.tech",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/andersongadelhaadv-cmyk/zap-api-n8n-nod.git"
+    "url": "git+https://github.com/andersongadelhaadv-cmyk/n8n-nodes-zap-api.git"
   },
   "bugs": {
-    "url": "https://github.com/andersongadelhaadv-cmyk/zap-api-n8n-nod/issues"
+    "url": "https://github.com/andersongadelhaadv-cmyk/n8n-nodes-zap-api/issues"
   },
   "author": {
     "name": "ZAP-API",
