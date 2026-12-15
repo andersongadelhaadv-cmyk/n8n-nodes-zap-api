@@ -23,6 +23,7 @@ const EVENT_OPTIONS = [
   "group.update",
   "instance.connected",
   "instance.disconnected",
+  "instance.logged_out",
   "instance.qrcode",
   "instance.test",
   "label.update",
