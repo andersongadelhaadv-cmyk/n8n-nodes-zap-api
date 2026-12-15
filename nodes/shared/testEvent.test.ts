@@ -47,7 +47,7 @@ describe("the trigger applies the rule after checking the signature", () => {
       getNodeParameter: (n: string) => (n === "verifySignature" ? true : ["message.received"]),
       getBodyData: () => testPayload(true),
       getHeaderData: () => ({ "x-zap-probe": "1", "x-zapapi-signature-256": "sha256=wrong" }),
-      getWorkflowStaticData: () => ({ secret: "test-secret" }),
+      getWorkflowStaticData: () => ({ secret: "k1" }),
       getRequestObject: () => ({}),
       getResponseObject: () => ({ status: (c: number) => ((status = c), { send: () => undefined }) }),
       helpers: { returnJsonArray: (x: unknown) => x },
