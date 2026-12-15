@@ -1,9 +1,10 @@
 /**
- * Evento de teste da ZAP-API (`instance.test`): o botão "Testar webhook" do painel
- * e a sonda automática que confere se um webhook pausado voltou a responder.
+ * ZAP-API test event (`instance.test`): sent by the dashboard's "Testar webhook"
+ * (Test webhook) button and by the automatic probe that checks whether a paused
+ * webhook is responding again.
  *
- * A sonda automática nunca deve rodar o fluxo do cliente: ela só quer um 200.
- * O teste manual roda o fluxo só se o cliente escolheu `instance.test` em Events.
+ * The automatic probe must never run the user's workflow: it only needs a 200.
+ * The manual test runs the workflow only if `instance.test` is selected in Events.
  */
 export const EVENTO_DE_TESTE = "instance.test";
 

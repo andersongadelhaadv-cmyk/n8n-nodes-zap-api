@@ -1,12 +1,12 @@
 import type { ILoadOptionsFunctions, INodePropertyOptions } from "n8n-workflow";
 
 /**
- * Popula o dropdown de instâncias chamando GET {baseUrl}/instances com a
- * credential. Compartilhado pelos nodes ZapApi e ZapApiTrigger.
+ * Fills the instance dropdown by calling GET {baseUrl}/instances with the
+ * credential. Shared by the ZapApi and ZapApiTrigger nodes.
  *
- * A API responde { instances: [{ id, instanceId, displayName, ... }] }. O
- * `value` é o `instanceId` público (inst_...) — é o `:id` que as rotas
- * /instances/:id/* esperam.
+ * The API returns { instances: [{ id, instanceId, displayName, ... }] }. The
+ * `value` is the public `instanceId` (inst_...), which is the `:id` expected
+ * by the /instances/:id/* routes.
  */
 export const AVISO_SEM_CREDENCIAL: INodePropertyOptions = {
   name: "Select a Credential Above, Then Close and Reopen This Node",
@@ -16,10 +16,10 @@ export const AVISO_SEM_CREDENCIAL: INodePropertyOptions = {
 export async function getInstances(
   this: ILoadOptionsFunctions
 ): Promise<INodePropertyOptions[]> {
-  // Ao adicionar o nó, o n8n pede a lista ANTES de pôr a credencial no nó e não
-  // pede de novo quando ela entra (getCredentials lança "Node does not have any
-  // credentials set" e a tela só mostra "Error fetching options"). Em vez do erro
-  // mudo, a lista explica o que fazer.
+  // When the node is added, n8n requests the list BEFORE the credential is set
+  // and does not request it again afterwards (getCredentials throws "Node does
+  // not have any credentials set" and the UI only shows "Error fetching options").
+  // Instead of that silent error, the list explains what to do.
   let creds;
   try {
     creds = await this.getCredentials("zapApiApi");
@@ -48,7 +48,7 @@ export async function getInstances(
   }));
 }
 
-/** Nome na lista; instância suspensa ou cancelada avisa no próprio nome (o envio por ela falha). */
+/** Label in the list; a suspended or cancelled instance says so in its label (sending through it fails). */
 export function rotuloDaInstancia(i: { instanceId?: string; id?: string; displayName?: string; status?: string }): string {
   const nome = (i.displayName || i.instanceId || i.id || "") as string;
   if (i.status === "suspended") return `${nome} (suspended)`;

@@ -85,9 +85,9 @@ export class ZapApi implements INodeType {
         required: true,
         description: "Message text",
         displayOptions: { show: { type: ["text"] } },
-        // O campo do wire chama-se `body` — a API rejeita `text` com 400
-        // ("body é obrigatório para type=text"). O `name` interno segue "text"
-        // de propósito: renomear apagaria o valor salvo em workflows existentes.
+        // The API field is called `body`; the API rejects `text` with a 400
+        // (body is required for type=text). The internal `name` stays "text" on
+        // purpose: renaming it would erase the value saved in existing workflows.
         routing: { send: { type: "body", property: "body" } }
       },
       {

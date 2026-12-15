@@ -1,8 +1,8 @@
 import crypto from "crypto";
 
 /**
- * Verifica o header X-ZapAPI-Signature-256 (formato `sha256=<hexhmac>`),
- * HMAC-SHA256 do corpo cru com o secret registrado. Comparação timing-safe.
+ * Checks the X-ZapAPI-Signature-256 header (format `sha256=<hexhmac>`):
+ * HMAC-SHA256 of the raw body with the registered secret. Timing-safe comparison.
  */
 export function verifySignature(
   rawBody: string,
