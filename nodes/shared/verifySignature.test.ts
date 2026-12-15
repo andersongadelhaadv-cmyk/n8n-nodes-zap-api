@@ -10,25 +10,25 @@ describe("verifySignature", () => {
   const secret = "s3cr3t";
   const body = JSON.stringify({ event: "message.received", data: { x: 1 } });
 
-  it("aceita assinatura válida", () => {
+  it("accepts a valid signature", () => {
     expect(verifySignature(body, secret, sign(body, secret))).toBe(true);
   });
 
-  it("rejeita assinatura inválida", () => {
-    expect(verifySignature(body, secret, sign(body, "outro"))).toBe(false);
+  it("rejects an invalid signature", () => {
+    expect(verifySignature(body, secret, sign(body, "other"))).toBe(false);
   });
 
-  it("rejeita header ausente/undefined", () => {
+  it("rejects a missing/undefined header", () => {
     expect(verifySignature(body, secret, undefined)).toBe(false);
     expect(verifySignature(body, secret, "")).toBe(false);
   });
 
-  it("rejeita formato sem prefixo sha256=", () => {
+  it("rejects a value without the sha256= prefix", () => {
     const hex = crypto.createHmac("sha256", secret).update(body).digest("hex");
     expect(verifySignature(body, secret, hex)).toBe(false);
   });
 
-  it("não lança com comprimentos diferentes (timingSafe guard)", () => {
+  it("does not throw on different lengths (timingSafe guard)", () => {
     expect(verifySignature(body, secret, "sha256=abc")).toBe(false);
   });
 });

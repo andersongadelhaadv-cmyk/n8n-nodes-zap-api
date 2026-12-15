@@ -6,16 +6,16 @@
  * The automatic probe must never run the user's workflow: it only needs a 200.
  * The manual test runs the workflow only if `instance.test` is selected in Events.
  */
-export const EVENTO_DE_TESTE = "instance.test";
+export const TEST_EVENT = "instance.test";
 
-export function ignorarEventoDeTeste(
+export function shouldIgnoreTestEvent(
   body: unknown,
   headers: Record<string, unknown>,
-  eventosEscolhidos: string[],
+  selectedEvents: string[],
 ): boolean {
-  const corpo = (body ?? {}) as { event?: unknown; data?: { automatic?: unknown } };
-  if (corpo.event !== EVENTO_DE_TESTE) return false;
-  const automatico = corpo.data?.automatic === true || headers["x-zap-probe"] === "1";
-  if (automatico) return true;
-  return !eventosEscolhidos.includes(EVENTO_DE_TESTE);
+  const payload = (body ?? {}) as { event?: unknown; data?: { automatic?: unknown } };
+  if (payload.event !== TEST_EVENT) return false;
+  const isAutomatic = payload.data?.automatic === true || headers["x-zap-probe"] === "1";
+  if (isAutomatic) return true;
+  return !selectedEvents.includes(TEST_EVENT);
 }
